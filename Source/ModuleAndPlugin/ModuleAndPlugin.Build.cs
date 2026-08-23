@@ -19,6 +19,7 @@ public class ModuleAndPlugin : ModuleRules
 			"GameplayStateTreeModule",
 			"UMG",
 			"Slate",
+			"Temporary"
 		});
 
 		PrivateDependencyModuleNames.AddRange(new string[] { 

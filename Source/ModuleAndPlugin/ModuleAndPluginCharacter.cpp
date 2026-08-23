@@ -12,6 +12,7 @@
 #include "InputActionValue.h"
 #include "ModuleAndPlugin.h"
 #include "TestActor.h"
+#include "CharacterData.h"
 
 void AModuleAndPluginCharacter::BeginPlay()
 {
@@ -22,6 +23,35 @@ void AModuleAndPluginCharacter::BeginPlay()
 		return;
 	}
 
+	CharacterData = NewObject<UCharacterData>(this);
+
+	if (CharacterData)
+	{
+		const FString Message = FString::Printf(
+			TEXT("Name: %s | Level: %d | HP: %.1f"),
+			*CharacterData->CharacterName,
+			CharacterData->Level,
+			CharacterData->Health
+		);
+
+		UE_LOG(
+			LogTemp,
+			Warning,
+			TEXT("%s"),
+			*Message
+		);
+
+		if (GEngine)
+		{
+			GEngine->AddOnScreenDebugMessage(
+				-1,
+				10.0f,
+				FColor::Cyan,
+				Message
+			);
+		}
+	}
+	
 	const FVector SpawnLocation =
 		GetActorLocation() +
 		GetActorForwardVector() * 200.0f;
